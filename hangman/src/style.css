@@ -1,27 +1,34 @@
+@import 'css/base/_variables.css';
+@import 'css/base/_typography.css';
+@import 'css/base/_utils.css';
+@import 'css/_button.css';
+@import 'css/_modal.css';
+@import 'css/_media-queries.css';
+
 /* base */
 *,
 *::before,
-*::after{
+*::after {
   box-sizing: border-box;
   padding: 0;
 }
 
 *:not(dialog),
 *::before,
-*::after{
+*::after {
   margin: 0;
 }
 
-html{
+html {
   scroll-behavior: smooth;
 }
 
 a:link,
-a:visited{
+a:visited {
   color: inherit;
   text-decoration: none;
 }
 
-ul{
+ul {
   list-style: none;
 }
