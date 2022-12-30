@@ -1,16 +1,18 @@
 .modal {
-  border-radius: var(--border-radius);
-  background: var(--content-background);
-  transition: all 0.2s ease-in-out;
-  opacity: 0;
-  border: none;
   max-width: 400px;
   padding: 30px;
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--content-background);
+  border: none;
+  border-radius: var(--border-radius);
+  opacity: 0;
+  transition: all 0.2s ease-in-out;
 }
 
 .modal::backdrop {
-  background: var(--overlay);
   padding: 8px;
+  background: var(--overlay);
   transition: all 0.3s ease-in-out;
 }
 
@@ -22,6 +24,8 @@
 }
 
 .modal[open] {
+  pointer-events: auto;
+  visibility: visible;
   opacity: 1;
 }
 
@@ -38,4 +42,3 @@ html:has(.modal[open]) {
     background: transparent;
   }
 }
-

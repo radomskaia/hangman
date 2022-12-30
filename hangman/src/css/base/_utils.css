@@ -1,15 +1,11 @@
 .container {
   max-width: var(--container-width);
-  margin: 0 auto;
   padding: 60px;
+  margin: 0 auto;
 }
 
 .flex {
   display: flex;
-}
-
-.width-40 {
-  max-width: 40%;
 }
 
 .flex--column {
