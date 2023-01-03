@@ -24,7 +24,7 @@ export function createDOMElement({
   }
   if (attributes) {
     Object.entries(attributes).forEach(([key, value]) =>
-      element.setAttribute(key, value),
+      element.setAttribute(key, value)
     );
   }
 

@@ -8,6 +8,7 @@ import { resetGame } from './resetGame.js';
  */
 export function createDOMTree() {
   const allElements = {};
+
   allElements.container = createDOMElement({
     classList: ['container', 'flex', 'flex_gap-48'],
   });
@@ -22,10 +23,12 @@ export function createDOMTree() {
   allElements.wrapperRight = createDOMElement({
     classList: ['flex', 'flex--column', 'flex_gap-20', 'flex--align-center'],
   });
+
   allElements.container.append(
     allElements.wrapperLeft,
-    allElements.wrapperRight,
+    allElements.wrapperRight
   );
+
   allElements.imageWrapper = createDOMElement();
   allElements.image = createDOMElement({
     tagName: 'img',
@@ -43,8 +46,9 @@ export function createDOMTree() {
   });
   allElements.wrapperLeft.append(
     allElements.imageWrapper,
-    allElements.headerPrimary,
+    allElements.headerPrimary
   );
+
   allElements.wordWrapper = createDOMElement({
     tagName: 'ul',
     classList: ['flex', 'flex_gap-10'],
@@ -73,7 +77,7 @@ export function createDOMTree() {
   });
   allElements.incorrectWrapper.append(
     allElements.guessesCounter,
-    allElements.incorrectText,
+    allElements.incorrectText
   );
   allElements.keyboardWrapper = createDOMElement({
     classList: ['flex', 'flex--wrap', 'flex_gap-10'],
@@ -82,8 +86,9 @@ export function createDOMTree() {
     allElements.wordWrapper,
     allElements.hintWrapper,
     allElements.incorrectWrapper,
-    allElements.keyboardWrapper,
+    allElements.keyboardWrapper
   );
+
   allElements.modal = createDOMElement({
     tagName: 'dialog',
     classList: [
@@ -113,8 +118,9 @@ export function createDOMTree() {
   allElements.modal.append(
     allElements.modalText,
     allElements.modalText2,
-    allElements.modalButton,
+    allElements.modalButton
   );
+
   document.body.append(allElements.container, allElements.modal);
 
   const usedElements = {

@@ -9,14 +9,12 @@ import { gameState, startGame } from './startGame.js';
  * @param {Object} elements.keyboardKeys - An object containing the keyboard button elements.
  */
 export function resetGame(elements) {
-  elements.image.src = './images/empty-gallows.png';
-  elements.guessesCounter.textContent = '0';
-  elements.wordWrapper.innerHTML = '';
-  Object.values(elements.keyboardKeys).forEach((button) => {
-    if (button.disabled) {
-      button.disabled = false;
-    }
-  });
+  elements.image.setAttribute('src', './images/empty-gallows.png');
+  elements.guessesCounter.replaceChildren('0');
+  elements.wordWrapper.replaceChildren();
+  elements.keyboardWrapper
+    .querySelectorAll('.button-keyboard')
+    .forEach((button) => button.removeAttribute('disabled'));
   gameState.isEnd = false;
   gameState.counter = 0;
   startGame(elements);

@@ -17,10 +17,13 @@ function findAllIndexes(char) {
 }
 
 function updateCounter(guessesCounterElement, imageElement) {
-  gameState.counter++;
+  gameState.counter += 1;
   if (gameState.counter <= MAX_ATTEMPTS) {
-    guessesCounterElement.textContent = gameState.counter;
-    imageElement.src = `./images/gallows-${gameState.counter}.png`;
+    guessesCounterElement.replaceChildren(String(gameState.counter));
+    imageElement.setAttribute(
+      'src',
+      `./images/gallows-${gameState.counter}.png`
+    );
   }
 }
 
@@ -29,8 +32,10 @@ function checkGameOver(wordLength, modal) {
     return;
   }
   gameState.isEnd = true;
-  modal.text.textContent = wordLength ? GAME_MESSAGES.LOSE : GAME_MESSAGES.WIN;
-  modal.word.textContent = getSecretWord().join('').toUpperCase();
+  modal.text.replaceChildren(
+    wordLength ? GAME_MESSAGES.LOSE : GAME_MESSAGES.WIN
+  );
+  modal.word.replaceChildren(getSecretWord().join('').toUpperCase());
   modal.modal.showModal();
 }
 
@@ -39,19 +44,16 @@ function checkGameOver(wordLength, modal) {
  * and ends the game if necessary.
  * @param {Object} elements - An object containing the DOM elements used in the game.
  * @param {string} char - The entered character.
- * @param {HTMLButtonElement} charButton - The button corresponding to the entered character.
  */
-export function gameLogic(elements, char, charButton) {
-  charButton.disabled = true;
+export function gameLogic(elements, char) {
   const indexes = findAllIndexes(char);
   if (!indexes) {
     updateCounter(elements.guessesCounter, elements.image);
-    charButton.disabled = true;
   } else {
     indexes.forEach((index) => {
-      elements.wordLetters[index].textContent = getSecretWord()[index];
-      delete elements.wordLetters[index];
+      gameState.wordLetters[index].replaceChildren(getSecretWord()[index]);
+      delete gameState.wordLetters[index];
     });
   }
-  checkGameOver(Object.keys(elements.wordLetters).length, elements.modal);
+  checkGameOver(Object.keys(gameState.wordLetters).length, elements.modal);
 }

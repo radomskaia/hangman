@@ -13,8 +13,9 @@ function clickHandler(key, elements, char) {
   if (key.disabled) {
     return;
   }
+  key.setAttribute('disabled', '');
   key.classList.add('button-keyboard-active');
-  gameLogic(elements, char, key);
+  gameLogic(elements, char);
   setTimeout(() => {
     key.classList.remove('button-keyboard-active');
   }, DELAY_TIME);
@@ -26,6 +27,7 @@ function keydownHandler(event, keyboardKeys) {
   }
   const key = event.key.toLowerCase();
   if (key >= RUSSIAN_LAYOUT.firstChar && key <= RUSSIAN_LAYOUT.lastChar) {
+    // eslint-disable-next-line no-console
     console.log('Change the keyboard layout, please');
     return;
   }
@@ -36,8 +38,7 @@ function keydownHandler(event, keyboardKeys) {
   keyboardKeys[key].dispatchEvent(newEvent);
 }
 
-function renderKey(charCode, elements) {
-  const char = String.fromCharCode(charCode);
+function renderKey(char, elements) {
   const key = createDOMElement({
     tagName: 'button',
     classList: ['button', 'button-keyboard'],
@@ -49,7 +50,6 @@ function renderKey(charCode, elements) {
   });
   key.append(keyText);
   elements.keyboardWrapper.append(key);
-  elements.keyboardKeys[char] = key;
   key.addEventListener('click', () => {
     clickHandler(key, elements, char);
   });
@@ -61,16 +61,16 @@ function renderKey(charCode, elements) {
  * @param {Object} elements - An object containing the DOM elements used in the game.
  */
 export function keyboard(elements) {
-  elements.keyboardKeys = {};
+  const keyboardKeys = {};
   for (
     let i = ENGLISH_LAYOUT.firstCharCode;
     i <= ENGLISH_LAYOUT.lastCharCode;
-    i++
+    i += 1
   ) {
-    renderKey(i, elements);
+    const char = String.fromCharCode(i);
+    keyboardKeys[char] = renderKey(char, elements);
   }
-  delete elements.keyboardWrapper;
   window.addEventListener('keydown', (event) => {
-    keydownHandler(event, elements.keyboardKeys);
+    keydownHandler(event, keyboardKeys);
   });
 }

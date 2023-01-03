@@ -1,14 +1,14 @@
 import data from '../questions.json';
 import { createDOMElement } from './utils.js';
 
-export const gameState = { isEnd: false, counter: 0 };
+export const gameState = { isEnd: false, counter: 0, wordLetters: {} };
+
+function sortData(items) {
+  return [...items.sort(() => Math.random() - 0.5)];
+}
 
 let questions = sortData(data);
 let secretWord = '';
-
-function sortData(data) {
-  return [...data.sort(() => Math.random() - 0.5)];
-}
 
 function renderLetter(charIndex) {
   return createDOMElement({
@@ -39,11 +39,12 @@ export function startGame(elements) {
   }
   const question = questions.pop();
   secretWord = question.word.split('');
-  elements.hint.textContent = question.question;
-  elements.wordLetters = {};
+  elements.hint.replaceChildren(question.question);
+  gameState.wordLetters = {};
   secretWord.forEach((_, index) => {
-    elements.wordLetters[index] = renderLetter(index, elements);
-    elements.wordWrapper.append(elements.wordLetters[index]);
+    gameState.wordLetters[index] = renderLetter(index);
+    elements.wordWrapper.append(gameState.wordLetters[index]);
   });
+  // eslint-disable-next-line no-console
   console.log('secret word:', secretWord.join(''));
 }
