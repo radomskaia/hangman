@@ -1,17 +1,13 @@
 .button {
-  cursor: pointer;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   font-family: inherit;
   color: inherit;
-
+  cursor: pointer;
   background-color: var(--primary);
   border: solid 1px var(--primary);
   border-radius: var(--border-radius);
-
   transition: all 0.2s ease-in-out;
 }
 
@@ -36,17 +32,21 @@
     background-color: var(--primary-alpha);
   }
 
+  .button-keyboard:active {
+    background-color: var(--dark);
+    transform: translateY(4px);
+  }
+
   .button-keyboard:disabled:hover {
     background-color: var(--dark);
   }
+
+  .button-keyboard:disabled:active {
+    transform: translateY(0);
+  }
 }
 
-.button-keyboard:active,
 .button-keyboard-active {
-  transform: translateY(4px);
   background-color: var(--dark);
-}
-
-.button-keyboard:disabled:active {
-  transform: translateY(0);
+  transform: translateY(4px);
 }
